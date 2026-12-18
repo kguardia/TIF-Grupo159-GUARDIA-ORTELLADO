@@ -63,7 +63,7 @@ export interface DatosCaso {
 /** Publica un caso como lo hace el formulario: multipart, sin sesión. */
 export function publicar(env: Entorno, zona: number, extra: DatosCaso = {}, fotos: { buf: Buffer; nombre: string; tipo: string }[] = []) {
   const datos: Record<string, unknown> = {
-    tipo_animal: 'Perro',
+    tipo_animal: 'Perro/a',
     descripcion: 'Perro herido en la vereda de Rivadavia al 4000, no puede caminar.',
     nivel_urgencia: 'media',
     tipo_ayuda: 'veterinaria',

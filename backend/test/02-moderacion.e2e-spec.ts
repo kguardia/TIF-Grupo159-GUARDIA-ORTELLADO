@@ -116,7 +116,7 @@ describe('Moderación, sesión y donaciones (RF02-RF05, RF07, RNF02)', () => {
       const sin = await env.http().patch(`/moderacion/casos/${c.id}/estado`).set(conToken(mod)).send({ accion: 'rechazado' }).expect(400);
       expect(sin.body.errors.motivo).toBe('Escribí el motivo del rechazo.');
       await env.http().patch(`/moderacion/casos/${c.id}/estado`).set(conToken(mod)).send({ accion: 'rechazado', motivo: '   ' }).expect(400);
-      await env.http().patch(`/moderacion/casos/${c.id}/estado`).set(conToken(mod)).send({ accion: 'rechazado', motivo: 'x'.repeat(256) }).expect(400);
+      await env.http().patch(`/moderacion/casos/${c.id}/estado`).set(conToken(mod)).send({ accion: 'rechazado', motivo: 'x'.repeat(351) }).expect(400);
       const r = await env.http().patch(`/moderacion/casos/${c.id}/estado`).set(conToken(mod)).send({ accion: 'rechazado', motivo: 'No pudimos verificar la dirección.' }).expect(200);
       expect(r.body.motivo_rechazo).toBe('No pudimos verificar la dirección.');
       const seg = await env.http().get(`/casos/seguimiento/${c.codigo_seguimiento}`).expect(200);
@@ -168,7 +168,7 @@ describe('Moderación, sesión y donaciones (RF02-RF05, RF07, RNF02)', () => {
   describe('RF05: listado público filtrable', () => {
     beforeEach(async () => {
       const casos = [
-        { extra: { nivel_urgencia: 'baja', tipo_ayuda: 'alimento', tipo_animal: 'Gato', descripcion: 'Gata con crías en un patio, necesitan comida balanceada.' }, zona: almagro },
+        { extra: { nivel_urgencia: 'baja', tipo_ayuda: 'alimento', tipo_animal: 'Gato/a', descripcion: 'Gata con crías en un patio, necesitan comida balanceada.' }, zona: almagro },
         { extra: { nivel_urgencia: 'critica', tipo_ayuda: 'veterinaria', descripcion: 'Perro atropellado en Rivadavia, no puede caminar bien.' }, zona: palermo },
         { extra: { nivel_urgencia: 'media', tipo_ayuda: 'traslado', descripcion: 'Perra herida cerca de la estación, hace falta transporte.' }, zona: almagro },
         { extra: { nivel_urgencia: 'critica', tipo_ayuda: 'traslado', descripcion: 'Cachorros 100% abandonados en una caja frente a la plaza.' }, zona: flores },

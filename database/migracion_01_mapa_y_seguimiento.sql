@@ -13,7 +13,6 @@
 --      con su ubicación"). Si no se informan, el caso se ubica por zona.
 --
 -- Es un cambio SOLO ADITIVO: no modifica ni elimina nada de lo aprobado.
--- Conviene comentarlo con el tutor y reflejarlo en el diagrama ER.
 -- =====================================================================
 
 -- Si ya hay casos cargados, a esos se les asigna un código al azar para poder

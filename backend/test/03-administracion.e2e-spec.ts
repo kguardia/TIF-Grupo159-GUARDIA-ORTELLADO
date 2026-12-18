@@ -114,11 +114,11 @@ describe('Administración: usuarios, zonas, directorio, enlace compartible y seg
 
   describe('RF08: enlace compartible con metadatos para redes', () => {
     it('devuelve HTML con etiquetas Open Graph y redirige al detalle en el frontend', async () => {
-      const c = (await publicar(env, almagro, { tipo_animal: 'Perro', nivel_urgencia: 'critica' }).expect(201)).body;
+      const c = (await publicar(env, almagro, { tipo_animal: 'Perro/a', nivel_urgencia: 'critica' }).expect(201)).body;
       await env.http().patch(`/moderacion/casos/${c.id}/estado`).set(conToken(mod)).send({ accion: 'aprobado' }).expect(200);
       const r = await env.http().get(`/c/${c.id}`).expect(200);
       expect(r.headers['content-type']).toMatch(/text\/html/);
-      expect(r.text).toContain('<meta property="og:title" content="Perro en Almagro necesita ayuda">');
+      expect(r.text).toContain('<meta property="og:title" content="Perro/a en Almagro necesita ayuda">');
       expect(r.text).toContain('property="og:description"');
       expect(r.text).toContain(`property="og:url" content="http://api.test/c/${c.id}"`);
       expect(r.text).toContain(`http-equiv="refresh" content="0;url=http://localhost:8080/caso.html?id=${c.id}"`);
@@ -132,7 +132,8 @@ describe('Administración: usuarios, zonas, directorio, enlace compartible y seg
       expect(r.text).toContain('summary_large_image');
     });
     it('escapa el contenido para que nadie inyecte HTML o scripts desde la descripción', async () => {
-      const c = (await publicar(env, almagro, { tipo_animal: '<img src=x onerror=alert(1)>', descripcion: '"><script>alert(1)</script> descripción lo bastante larga' }).expect(201)).body;
+      await publicar(env, almagro, { tipo_animal: '<img src=x onerror=alert(1)>' }).expect(400);
+      const c = (await publicar(env, almagro, { descripcion: '"><script>alert(1)</script> descripción lo bastante larga' }).expect(201)).body;
       await env.http().patch(`/moderacion/casos/${c.id}/estado`).set(conToken(mod)).send({ accion: 'aprobado' });
       const r = await env.http().get(`/c/${c.id}`).expect(200);
       expect(r.text).not.toMatch(/<script>alert|<img src=x/);
