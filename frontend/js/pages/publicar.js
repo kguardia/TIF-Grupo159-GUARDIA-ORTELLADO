@@ -132,7 +132,8 @@ function guardarCodigo(codigo, animal) {
 function mostrarConfirmacion(r) {
   const cont = $("#contenido-form");
   pintar(cont, html`<div class="confirmacion" role="status" tabindex="-1" id="confirmacion">
-    <h2>Recibimos tu caso</h2>
+    <h2>¡Formulario completado con éxito!</h2>
+    <p>Recibimos tu caso.</p>
     <p>Un moderador lo va a revisar antes de publicarlo. Guardá este código para ver cómo avanza:</p>
     <p><span class="codigo">${r.codigo_seguimiento}</span></p>
     <div class="fila">
