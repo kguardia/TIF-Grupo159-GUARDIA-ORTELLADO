@@ -102,3 +102,7 @@
 .historial li:last-child { border-bottom: 0; }
 .contacto-privado { border: 2px solid var(--tinta); border-radius: var(--r-campo); padding: var(--e-3) var(--e-4); background: var(--bruma); }
 .contacto-privado strong { display: block; font-size: var(--t-xs); color: var(--tinta-suave); font-weight: 700; }
+
+/* Tarjetas de la grilla con la misma altura por fila */
+.grilla-fichas > li { display: flex; }
+.grilla-fichas > li > .ficha { flex: 1; }
