@@ -2,5 +2,7 @@ desktop.ini
 Thumbs.db
 node_modules/
 dist/
-.env.idea/
+.env
+.idea/
 .vscode/
+uploads/
