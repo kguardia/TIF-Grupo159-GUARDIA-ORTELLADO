@@ -4,8 +4,8 @@
    ========================================================== */
 
 @font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-family: "Outfit";
+  src: url("../assets/fonts/outfit-latin-wght-normal.woff2") format("woff2");
   font-weight: 200 800;
   font-display: swap;
 }
@@ -24,31 +24,31 @@
 
 :root {
   /* Color base */
-  --tinta: #0f1f1d;          /* texto principal */
-  --tinta-suave: #44544f;    /* texto secundario (7.6:1 sobre bruma) */
-  --bruma: #edf1ef;          /* fondo de página */
+  --tinta: #003249;          /* texto principal */
+  --tinta-suave: #2b556c;    /* texto secundario (7.6:1 sobre bruma) */
+  --bruma: #eaf3fa;          /* fondo de página */
   --papel: #ffffff;          /* superficies */
-  --linea: #cfd8d4;          /* bordes */
-  --linea-fuerte: #9fb0aa;
-  --pino: #0e5a52;           /* acción principal */
-  --pino-oscuro: #0a423c;
-  --pino-claro: #d9ebe7;
+  --linea: #c8e0f4;          /* bordes */
+  --linea-fuerte: #508aa8;
+  --pino: #095274;           /* acción principal */
+  --pino-oscuro: #00202f;
+  --pino-claro: #c8e0f4;
 
   /* Triage de urgencia: el color siempre va acompañado del texto */
   --critica: #c4261d;
   --critica-fondo: #fbe6e3;
-  --media: #8f5400;
-  --media-barra: #d98a00;
-  --media-fondo: #fcefd5;
-  --baja: #365f8a;
-  --baja-fondo: #e1ebf5;
+  --media: #7a5200;
+  --media-barra: #f2b705;
+  --media-fondo: #fdf3c8;
+  --baja: #2e7d4f;
+  --baja-fondo: #e0f2e6;
 
   /* Estados de moderación */
   --ok: #1d6b3a;
   --ok-fondo: #dff0e5;
 
   /* Tipografía */
-  --fuente-titulo: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --fuente-titulo: "Outfit", "Trebuchet MS", system-ui, sans-serif;
   --fuente-texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
 
   --t-xs: 0.8125rem;
