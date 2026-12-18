@@ -31,7 +31,7 @@ export class Caso {
   @Column({ type: 'int', nullable: true }) moderador_id: number | null;
   @ManyToOne(() => Usuario, { nullable: true }) @JoinColumn({ name: 'moderador_id' }) moderador: Usuario | null;
 
-  @Column({ type: 'varchar', length: 255, nullable: true }) motivo_rechazo: string | null;
+  @Column({ type: 'varchar', length: 350, nullable: true }) motivo_rechazo: string | null;
   @Column({ type: 'datetime' }) fecha_publicacion: Date;
   @Column({ type: 'datetime', nullable: true }) fecha_moderacion: Date | null;
 

@@ -11,6 +11,6 @@ export class HistorialModeracion {
   @Column({ type: 'int' }) usuario_id: number;
   @ManyToOne(() => Usuario, { nullable: false }) @JoinColumn({ name: 'usuario_id' }) usuario: Usuario;
   @Column({ type: 'enum', enum: ['aprobado', 'rechazado', 'en_revision'] }) accion: AccionModeracion;
-  @Column({ type: 'varchar', length: 255, nullable: true }) motivo: string | null;
+  @Column({ type: 'varchar', length: 350, nullable: true }) motivo: string | null;
   @Column({ type: 'datetime' }) fecha: Date;
 }
