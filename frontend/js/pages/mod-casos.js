@@ -124,7 +124,7 @@ function acciones(c) {
     <form id="form-rechazo" hidden novalidate style="margin-top:var(--e-4)">
       <div data-resumen-errores></div>
       <div class="campo"><label for="motivo">Motivo del rechazo</label>
-        <textarea class="entrada" id="motivo" name="motivo" rows="3" aria-describedby="ayuda-motivo"></textarea>
+        <textarea class="entrada" id="motivo" name="motivo" rows="3" maxlength="350" aria-describedby="ayuda-motivo"></textarea>
         <p class="ayuda" id="ayuda-motivo">Quien publicó el caso va a poder leer este motivo.</p></div>
       <div class="form-acciones" style="margin-top:var(--e-3)"><button type="submit" class="btn btn--peligro">Confirmar rechazo</button><button type="button" class="btn btn--texto" data-cancelar-rechazo>Cancelar</button></div>
     </form>
