@@ -6,6 +6,15 @@
 Este documento es el detalle completo del diseño de base de datos y la modularización del sistema, correspondiente a la Segunda Entrega. El README tiene un resumen breve de este contenido y enlaza acá para el detalle completo, siguiendo la consigna de la segunda entrega (esquema de base de datos, listado de módulos y arquitectura documentados en /docs).
 
 
+> **Nota de actualización (entrega final).** Este documento conserva el diseño aprobado en la segunda entrega. Durante la implementación se hicieron estos cambios, que figuran en el [README](../README.md) y en el informe final:
+>
+> - **Migración 01** (`database/migracion_01_mapa_y_seguimiento.sql`): agrega `codigo_seguimiento` (único), `latitud` y `longitud` a `caso`.
+> - **Migración 02** (`database/migracion_02_motivo_350.sql`): amplía `caso.motivo_rechazo` y `historial_moderacion.motivo` de 255 a 350 caracteres.
+> - **Tipo de animal:** la columna `caso.tipo_animal` sigue siendo texto, pero la API solo acepta una lista cerrada de siete categorías.
+> - **Módulos:** a los siete módulos de este documento se sumaron `AlmacenamientoModule`, `CompartirModule` y `SaludModule`.
+>
+> El esquema completo y actualizado se aplica con `npm run db:init` (`database/schema.sql` más las dos migraciones).
+
 ---
 
 ## 1. Diagrama entidad-relación (DER)
