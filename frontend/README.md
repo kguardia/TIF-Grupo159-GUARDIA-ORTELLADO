@@ -108,7 +108,7 @@ El JWT viaja en `Authorization: Bearer ...`. **El frontend oculta pantallas seg�
 
 - **Idea central:** la *ficha de caso* imita una etiqueta de triage de emergencias. La banda lateral lleva la urgencia **escrita** (no solo con color) y un agujero de etiqueta. Es el único elemento "decorativo" y a la vez informa.
 - **Color:** verde pino (`#0e5a52`) para acciones, fondo azul-grisáceo frío, y rojo / ámbar / azul reservados exclusivamente para urgencia crítica / media / baja.
-- **Tipografía:** Bricolage Grotesque (títulos) y Atkinson Hyperlegible (texto, pensada para legibilidad). Ambas autoalojadas.
+- **Tipografía:** Outfit (títulos) y Atkinson Hyperlegible (texto, pensada para legibilidad). Ambas autoalojadas.
 - **Accesibilidad:** navegación por teclado, foco visible, `aria-live` en resultados, resumen de errores con foco, diálogos nativos `<dialog>`, `prefers-reduced-motion`. Sin violaciones WCAG 2.0/2.1 A y AA en las 7 pantallas públicas ni en el panel, medido con axe-core.
 - **Móvil primero:** formulario de publicación en una columna con opciones grandes tocables (RNF01); sin scroll horizontal desde 360 px.
 - **Seguridad:** todo texto cargado por usuarios se escapa (`html\`\``) antes de entrar al DOM; el token vive en `sessionStorage`.
